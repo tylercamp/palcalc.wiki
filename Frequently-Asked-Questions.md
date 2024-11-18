@@ -1,3 +1,11 @@
+## Why do the Virus Total scans say this is malicious?
+
+Virus Total runs a suite of scanning tools and lists each scanner in its results. _All_ virus scanning tools may produce false-positives, flagging a file as malicious when it is actually harmless. Virus Total has a dedicated page for reporting false-positives [here](https://docs.virustotal.com/docs/false-positive-contacts).
+
+At the time of writing, Virus Total applies ~70 scanning tools. One or two malicious results from a scan is not usually cause for alarm.
+
+Nexus Mods also uses Virus Total for its scanning. Pal Calc is [available there](https://www.nexusmods.com/palworld/mods/1651) and has passed manual review from Nexus Mods support.
+
 ## Why won't the app start?
 
 Pal Calc requires [.NET 8](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-desktop-8.0.7-windows-x64-installer). You shouldn't need to install this manually as the app should prompt you to install this when you run it if needed.

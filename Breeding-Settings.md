@@ -1,14 +1,21 @@
-Pal Calc offers many options for controlling the breeding-solver process. Certain settings may offer better results but take significantly longer to run.
+Pal Calc offers many options for controlling the breeding-solver process. Some settings offer better results but take significantly longer to run. The settings which have the largest performance impact are:
+
+- Solver Settings - Max Bred Irrelevant Passives
+- Solver Settings - Max CPUs
+- Target Pal Settings - Passive Skills
+- Target Pal Settings - IVs
+
+More information can be found in the sections below.
 
 # Game Settings
 
 Settings specific to your save file are on the left side of the window, below the "Save File" section at the top left. These are saved whenever they are changed and are not shared between save files.
 
-The `Breeding Time` setting is just used for converting "attempts" into a time estimate. If a pal requires ~6 attempts, at 5 minutes per attempt, it would take ~30 minutes. Since pals are inactive at night, Pal Calc will internally double this value and estimate at ~60 minutes.
+The `Breeding Time` setting is used to convert "attempts" into a time estimate. If a pal requires ~6 attempts, at 5 minutes per attempt, it would take ~30 minutes. Since pals are inactive at night, Pal Calc will internally double this value and estimate at ~60 minutes.
 
 The `Multiple Breeding Farms` setting affects how Pal Calc incorporates parents' breeding time when estimating the total time for the child pal. Multiple breeding farms in-game would allow the parents to be bred simultaneously. If one parent takes two hours to breed and the other parent takes three hours, the combined estimate for the parents will either be three hours (if enabled) or five hours (if disabled). This combined estimate is added to the child's estimate to get the total time needed to produce the child pal.
 
-Neither of these settings affect how long the solving process takes.
+(Neither of these settings affect how long the solving process takes.)
 
 # Solver Settings
 
@@ -26,9 +33,7 @@ These values are a good start:
 
 # Target Pal Settings
 
-These settings determine the properties that the solver will look for and track while processing.
-
-Each 
+These settings determine the properties that the solver will look for and track while processing. All of these settings are specific to the Target Pal selected in the list on the left of the window. These are saved when the solver successfully completes and are reset when the selected Target Pal (or save file) are changed.
 
 ## Pal
 
@@ -44,13 +49,19 @@ Passives assigned in the Required tab will be tracked and included for all child
 
 Passives in the Optional tab will be tracked and may be present on pals in the final list of results.
 
-Each passive is tracked by Pal Calc at each step and leads to more children to consider. Children of parents with Required passives will always be calculated while assuming all are inherited. Children with Optional passives will be considered with _and without_ those optional passives. Either of these options will increase processing time, but Optional passives have a bigger impact on performance.
+Each passive is tracked by Pal Calc at each step and leads to more children to consider. Children of parents with Required passives will always be calculated while assuming all are inherited. Children with Optional passives will be considered with _and without_ those optional passives. ***Either of these options will increase processing time, but Optional passives have a bigger impact on performance.***
 
-> **Tip** - Pal Calc will automatically apply bonuses from passives like Philanthropist (which halves breeding time) but will not always pass these to children. Adding Philanthropist to your Optional passives, even if the Required Passives list is full, will allow Pal Calc to pass it down to children and track it throughout the breeding process. This will require more processing but usually leads to better results.
+> ***Tip*** - Pal Calc will automatically apply bonuses from passives like Philanthropist (which halves breeding time) but will not always pass these to children. Adding Philanthropist to your Optional passives, even if the Required Passives list is full, will allow Pal Calc to pass it down to children and track it throughout the breeding process. This will require more processing but usually leads to better results.
 
 ## IVs
 
-TODO
+The HP, Attack, and Defense IV settings determine the threshold where Pal Calc will begin to target each IV. IVs set to `0` will not be used to filter results, though the overall IV range will always be tracked and, if multiple options exist with the same time estimate, the option with the highest max IV range will be kept.
+
+When any IV is set, results will only include pals whose minimum IV range meets the criteria. Pal Calc will always prefer results which are faster to breed, rather than results with higher IVs. If you want better IVs, you should raise these settings.
+
+The solver's handling of IVs is similar to Passive Skills, where each non-zero IV causes another property to be tracked across all discovered children. Each property tracked by the solver leads to more options which have to be tracked, considered, and processed.
+
+***Assigning all IVs, along with a full list of Passive Skills, will require significantly more processing.*** On a powerful machine this could take as long as 30 minutes or more.
 
 # Source Pal Settings
 

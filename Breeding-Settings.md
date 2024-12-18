@@ -1,68 +1,73 @@
-Pal Calc offers many options for controlling the breeding-solver process. Some settings offer better results but take significantly longer to run. The settings which have the largest performance impact are:
+Pal Calc offers many options for controlling the breeding-solver process. Some settings provide better results but take significantly longer to run. The settings with the largest performance impact are:
 
-- Solver Settings - Max Bred Irrelevant Passives
-- Solver Settings - Max CPUs
-- Target Pal Settings - Passive Skills
-- Target Pal Settings - IVs
+- **Solver Settings** - Max Bred Irrelevant Passives
+- **Solver Settings** - Max CPUs
+- **Target Pal Settings** - Passive Skills
+- **Target Pal Settings** - IVs
 
-More information can be found in the sections below.
+More information about these settings can be found in the sections below.
 
 # Game Settings
 
-Settings specific to your save file are on the left side of the window, below the "Save File" section at the top left. These are saved whenever they are changed and are not shared between save files.
+Settings specific to your save file are on the left side of the window, below the "Save File" section at the top left.
 
-The `Breeding Time` setting is used to convert "attempts" into a time estimate. If a pal requires ~6 attempts, at 5 minutes per attempt, it would take ~30 minutes. Since pals are inactive at night, Pal Calc will internally double this value and estimate at ~60 minutes.
+These are saved when changed and are not shared between save files.
 
-The `Multiple Breeding Farms` setting affects how Pal Calc incorporates parents' breeding time when estimating the total time for the child pal. Multiple breeding farms in-game would allow the parents to be bred simultaneously. If one parent takes two hours to breed and the other parent takes three hours, the combined estimate for the parents will either be three hours (if enabled) or five hours (if disabled). This combined estimate is added to the child's estimate to get the total time needed to produce the child pal.
+They do not affect how long the solving process takes.
 
-(Neither of these settings affect how long the solving process takes.)
+- `Breeding Time`: This setting converts "attempts" into a time estimate. For example, if a pal requires ~6 attempts and each attempt takes 5 minutes, the total estimated time is ~30 minutes. Since pals are inactive at night, Pal Calc doubles this estimate, resulting in ~60 minutes.
+- `Multiple Breeding Farms`: This setting affects how the parents' breeding times are included in the total time estimate for the child pal. If enabled, multiple breeding farms allow parents to breed simultaneously. For instance:
+  - One parent takes 2 hours, the other takes 3 hours.
+  - Total parent time = 3 hours (if enabled) or 5 hours (if disabled).
+  - This combined parent time is added to the child's estimate to calculate the total time.
+
+If you lack materials, breeding farms, or don't want to manage lots of breeding farms, `Multiple Breeding Farms` should be disabled.
 
 # Solver Settings
 
-The general settings for the solver are at the top of the window. These are not specific to any save file or target pal and are saved whenever they are changed.
+The general solver settings are located at the top of the window. These are not tied to any save file or target pal and are saved when changed.
 
-These values are a good start:
+Here are suggested starting values:
 |                               |    |                                                                                                                                                                                                                                                                                                                                                         |
 |-------------------------------|----|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Max Breeding Steps            | 30 | Results will be ignored if they involve too many breeding steps. You can lower this setting if processing takes too long. If you're trying to get a very specific pal with certain properties, you might want to increase this, but most results will require fewer than 20 steps. It's usually safe to leave this at its max value (99).               |
-| Max Wild Pals                 | 4  | Wild pals are considered for pals you don't own. It's best to set this to at least 1 so that guaranteed passives, such as `Legend`, can be handled even if you don't have any pals with that passive.                                                                                                                 |
-| Max Input Irrelevant Passives | 4  | Owned pals may be ignored for breeding if they have too many irrelevant passives (not listed in the Target Pal - Passive Skills section). The solver will always prefer pals with fewer irrelevant passives.                                                                                                                                                                                                    |
-| Max Bred Irrelevant Passives  | 1  | Children with undesired passives, up to this limit, will be considered. You can lower this setting if processing takes too long. Higher values give better results but take *significantly* longer to process. `0` is fast but usually not optimal. `1` is often good enough. `2` occasionally gives better results. `3` typically doesn't provide any benefits. |
-| Max Solver Steps              | 10 | The results of each step are fed back into the solver, as many times as allowed by this setting. The solver will automatically stop once it finishes producing results, typically in under 8 steps, but you can use this setting to force the solver to stop early.                                                                                     |
-| Max CPUs                      | 0  | The solver will use as many CPU cores as it's allowed. Setting this to `0` will use all cores.                                                                                                                                                                                                                                                         |
+| `Max Breeding Steps`            | 30 | Limits results with too many breeding steps. You can lower this value if processing takes too long. Most results require fewer than 20 steps, so leaving it at the max value (99) is usually fine.               |
+| `Max Wild Pals`                 | 4  | Considers wild pals for breeding. Set this to at least `1` to account for guaranteed passives like `Legend` even if you don't own any pals with those passives.                                                                                                                 |
+| `Max Input Irrelevant Passives` | 4  | Limits how many irrelevant passives (not listed under Target Pal - Passive Skills) owned pals can have when building the initial breeding pool. The solver will always prefer pals with fewer irrelevant passives, regardless of this setting.                                                                                                                                                                                                    |
+| `Max Bred Irrelevant Passives`  | 1  | Determines how many undesired passives are tracked and considered in children. Higher values significantly increase processing time. `0` is fast but usually not optimal. `1` is often good enough. `2` occasionally gives better results. `3` typically isn't worth the time. |
+| `Max Solver Steps`              | 10 | The results of each step are fed back into the solver, as many times as allowed by this setting. The solver will usually stop within 8 steps, but you can use this setting to force it to stop early.                                                                                     |
+| `Max CPUs`                      | 0  | The solver will use as many CPU cores as it's allowed. Setting this to `0` will use all cores.                                                                                                                                                                                                                                                         |
 
 # Target Pal Settings
 
-These settings determine the properties that the solver will look for and track while processing. All of these settings are specific to the Target Pal selected in the list on the left of the window. These are saved when the solver successfully completes and are reset when the selected Target Pal (or save file) are changed.
+These settings define the solver's goals for the selected Target Pal. They are saved when the solver successfully completes and reset when the Target Pal or save file is changed.
 
 ## Pal
 
-The type of pal being searched for. Note that some pals can only be bred from specific pals, e.g. Jetragon requires two Jetragon parents and Chikipi requires two Chikipi parents.
+Defines the type of pal to breed. Note that some pals have specific breeding requirements (e.g., Jetragon requires two Jetragon parents).
 
 ## Gender
 
-This setting only affects whether certain owned pals are included in the list of results, and forces any breeding results to be a specific gender, which affects the final time estimate. This is usually left as "Any Gender".
+Specifies the gender of the target pal. This affects the final breeding results and their time estimates but is typically left as `Any Gender`.
 
 ## Passive Skills
 
-Passives assigned in the Required tab will be tracked and included for all children. Any pals listed in the final results will always have all of the Required passives.
+- `Required Passives`: Passives listed in the Required tab are always inherited by all final results. Every child generated during solving must include these passives.
+- `Optional Passives`: Passives listed in the Optional tab are considered but not guaranteed. Children are tracked both _with_ and _without_ these passives.
 
-Passives in the Optional tab will be tracked and may be present on pals in the final list of results.
+Each passive you specify, whether Required or Optional, significantly increases solving time. Optional passives have a much larger impact on performance because the solver must account for multiple scenarios at each step.
 
-Each passive is tracked by Pal Calc at each step and leads to more children to consider. Children of parents with Required passives will always be calculated while assuming all are inherited. Children with Optional passives will be considered with _and without_ those optional passives. ***Either of these options will increase processing time, but Optional passives have a bigger impact on performance.***
-
-> ***Tip*** - Pal Calc will automatically apply bonuses from passives like Philanthropist (which halves breeding time) but will not always pass these to children. Adding Philanthropist to your Optional passives, even if the Required Passives list is full, will allow Pal Calc to pass it down to children and track it throughout the breeding process. This will require more processing but usually leads to better results.
+> ***Tip*** - Pal Calc applies bonuses from passives like `Philanthropist` (which halves breeding time) but won't always pass these to children. Adding `Philanthropist` to your Optional passives, even if the Required Passives list is full, will allow Pal Calc to pass it down to children. This way the bonus can be applied throughout the breeding tree. This will require more processing but usually leads to faster breeding results, though they may require more attempts and resources.
 
 ## IVs
 
 The HP, Attack, and Defense IV settings determine the threshold where Pal Calc will begin to target each IV. IVs set to `0` will not be used to filter results, though the overall IV range will always be tracked and, if multiple options exist with the same time estimate, the option with the highest max IV range will be kept.
 
-When any IV is set, results will only include pals whose minimum IV range meets the criteria. Pal Calc will always prefer results which are faster to breed, rather than results with higher IVs. If you want better IVs, you should raise these settings.
+When any IV is set, results will only include pals whose minimum IV range meets the criteria. Pal Calc will always prefer results which are faster to breed, rather than results with higher IVs. If you'd rather have higher IVs, you should increase these settings.
 
-The solver's handling of IVs is similar to Passive Skills, where each non-zero IV causes another property to be tracked across all discovered children. Each property tracked by the solver leads to more options which have to be tracked, considered, and processed.
-
-***Assigning all IVs, along with a full list of Passive Skills, will require significantly more processing.*** On a powerful machine this could take as long as 30 minutes or more.
+The solver's handling of IVs is similar to Passive Skills, where each non-zero IV causes another property to be tracked across all discovered children, leading to exponentially more potential results to evaluate.
 
 # Source Pal Settings
 
-TODO
+The Source Pals section on the right determines which pals are available for breeding. Guild members cannot be selected individually, but you can choose "Any guild member" within a guild.
+
+The solver prioritizes pals in your Palbox, followed by those deployed to a Base, and only uses Party pals if necessary.

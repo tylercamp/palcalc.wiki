@@ -68,6 +68,6 @@ The solver's handling of IVs is similar to Passive Skills, where each non-zero I
 
 # Source Pal Settings
 
-The Source Pals section on the right determines which pals are available for breeding. Guild members cannot be selected individually, but you can choose "Any guild member" within a guild.
+The Source Pals section on the right determines which pals are available for breeding.
 
 The solver prioritizes pals in your Palbox, followed by those deployed to a Base, and only uses Party pals if necessary.

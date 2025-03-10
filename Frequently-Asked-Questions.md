@@ -38,7 +38,7 @@ You'll need a copy of the save files on your computer for Pal Calc to read them.
 
 For simple co-op saves, the person hosting the game can run Pal Calc and use the "Export Save" button to make a ZIP with all of the needed files. Extract the ZIP locally.
 
-For server saves, the location of the save data can vary. If you're the server owner, check with the documentation for your server on how to back up or restore save data - this should mention where these files are stored. If you're not the server owner, you'll need to contact the owner and ask for a copy of the files mentioned above. (If you can't get the save files, you can manually enter your pals into Pal Calc - see the part mentioning Custom Containers [above](#how-do-i-add-my-saves).)
+For server saves, the location of the save data can vary. If you're the server owner, check with the documentation for your server on how to back up or restore save data - this should mention where these files are stored. If you're not the server owner, you'll need to contact the owner and ask for a copy of the files mentioned above. (If you can't get the save files, you can manually enter your pals into Pal Calc - see the part mentioning Custom Containers above in ["How do I add my saves"](#how-do-i-add-my-saves).)
 
 Once you have the save files:
 

@@ -18,6 +18,20 @@ If you happened to get a Relaxaurus before the Helzephyr (which is likely), and 
 
 (This advice applies if Multiple Breeding Farms are used. If you're just breeding one at a time, you should breed the "Wildcard Gender" pal first, and breed the "Opposite Gender" pal after.)
 
+## Effort Estimates
+
+![397110908-1f0e5166-bece-4290-99a8-f2d8256d6337](https://github.com/user-attachments/assets/20b658dd-c611-4a65-bbd1-134c19e6c079)
+
+Bred pals and wild pals will have the text `X attempts - ...` below their name. This is an estimate of how long it will take to get the described pal. The `X attempts` is Pal Calc's direct estimate of how many times you'll need to attempt to get the pal - either by breeding or capturing wild pals.
+
+The `03:20:00` in the screenshot is a time estimate (3 hours, 20 minutes) based on the number of attempts and the "Breeding Time (Seconds)" setting on the left of the window (not shown here). The number of attempts (20) is multiplied by how long breeding takes (default of 300 seconds, or 5 minutes.) Since pals are inactive at night, Pal Calc internally doubles this value. (Pals are inactive for half of each day, cutting productivity in half, or roughly doubling the average time per egg for each day.) 20 attempts with an average of 10 minutes per egg is 200 minutes, or 3 hours and 20 minutes.
+
+The `(05:10:00)` in the screenshot is the time estimate of this pal and all of the parent pals leading to it. If "Multiple Breeding Farms" is disabled on the left of the window (not shown here), the parents' breeding estimates are added together. If enabled, the largest breeding estimate is used. This setting is enabled for this screenshot - the Astegon (`01:50:00`) takes longer than the Jormuntide (`01:00:00`), so its time estimate is added to Beakon's estimate of `03:20:00` to give a total time estimate of `05:10:00` (5 hours, 10 minutes).
+
+For bred pals, the effort estimate is based on [reverse-engineered probabilities and inheritance processes](https://github.com/tylercamp/palcalc/blob/main/PalCalc.Solver/README-BREED-ESTIMATE.md) used by Palworld. Each desired parent passive and IV value affects the estimate. _**Palworld inheritance is random, so Pal Calc cannot make any guarantees,**_ but these times are at least useful as an estimate and for comparing different breeding approaches.
+
+For wild pals, the effort estimate is based on an internal calculation for how long it'll take to capture a given wild pal with the required gender. Pal Calc uses a rough, generic calculation depending on the specific pal, where rare pals take longer and common pals are faster. There's an [open issue](https://github.com/tylercamp/palcalc/issues/10) for improving this estimate.
+
 ## Pal Locations
 
 Pals on the left of the graph will either be owned or wild pals. Owned pals will include a description of their location, and will have an icon indicating a preview is available. Hovering your mouse over this region creates a popup showing where the pal can be found.

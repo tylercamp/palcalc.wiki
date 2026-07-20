@@ -10,7 +10,7 @@ Nexus Mods also uses Virus Total for its scanning. Pal Calc is [available there]
 
 Since Pal Calc is open-source here on GitHub, anyone can review the code and check for suspicious behavior. Note that this doesn't guarantee the Releases are safe - it's still possible to manually upload new files on GitHub. The typical Pal Calc release goes through "GitHub Actions" - visible [here](https://github.com/tylercamp/palcalc/actions) - which is a pipeline to produce the final build files. (Code for the pipeline is [here](https://github.com/tylercamp/palcalc/blob/main/.github/workflows/publish-on-release.yml) - note that it only builds the local content, it doesn't fetch any outside files. There are no hidden or unexpected data.)
 
-You can view any of these "workflow runs" and find the build files at the bottom, along with a "SHA Digest". This is a unique fingerprint (ask any AI for details) which is also shown on files in the Release page. By comparing these "digests" you can confirm that the builds on the Release page came from this source code without any funny business.
+You can view any of these "workflow runs" and find the build files at the bottom, along with a "SHA Digest". This is a unique fingerprint (ask any AI for details) which is also shown on files in the Release page. By comparing these "digests" you can confirm that the builds on the Release page came from this source code without any funny business. (Don't worry about GitHub itself - [Microsoft owns it.](https://news.microsoft.com/source/2018/06/04/microsoft-to-acquire-github-for-7-5-billion/))
 
 ## Why won't the app start?
 

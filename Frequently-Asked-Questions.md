@@ -8,7 +8,7 @@ Nexus Mods also uses Virus Total for its scanning. Pal Calc is [available there]
 
 ## Why won't the app start?
 
-Pal Calc requires [.NET 8](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-desktop-8.0.7-windows-x64-installer). You shouldn't need to install this manually as the app should prompt you to install this when you run it if needed.
+Pal Calc requires [.NET 9](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-desktop-9.0.18-windows-x64-installer). You shouldn't need to install this manually as the app should prompt you to install this when you run it if needed.
 
 Pal Calc also creates and manages the folders `data`, `cache`, and `logs`. If Pal Calc is in a folder which already has these files from another program, it may cause startup issues. You should place Pal Calc in a folder which does not have these, or (preferably) in its own dedicated folder.
 

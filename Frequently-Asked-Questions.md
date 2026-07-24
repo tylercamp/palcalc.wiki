@@ -12,7 +12,7 @@ Since Pal Calc is open-source here on GitHub, anyone can review the code and che
 
 You can view any of these "workflow runs" and find the build files at the bottom, along with a "SHA Digest". This is a unique fingerprint (ask any AI for details) which is also shown on files in the Release page. By comparing these "digests" you can confirm that the builds on the Release page came from this source code without any funny business. (Don't worry about GitHub itself - [Microsoft owns it.](https://news.microsoft.com/source/2018/06/04/microsoft-to-acquire-github-for-7-5-billion/))
 
-(NOTE: Pal Calc builds before v1.17.8 are wrapped in a ZIP before upload, making the "SHA Digest" different in practice. You can still download any of the build outputs, extract, and upload to [a third party tool](https://emn178.github.io/online-tools/sha256_checksum.html) to get the correct digest.)
+(NOTE: Pal Calc builds before v1.18.0 are wrapped in a ZIP before upload, making the "SHA Digest" different in practice. You can still download any of the build outputs, extract, and upload to [a third party tool](https://emn178.github.io/online-tools/sha256_checksum.html) to get the correct digest.)
 
 ## Why won't the app start?
 
